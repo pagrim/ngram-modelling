@@ -1,5 +1,6 @@
-from torch import nn
 import torch.nn.functional as F
+from torch import nn
+
 
 class NGramLanguageModel(nn.Module):
     """Neural network which can be trained to predict subsequent tokens from a vocabulary.
@@ -9,7 +10,7 @@ class NGramLanguageModel(nn.Module):
     """
 
     def __init__(self, vocab_size, embedding_dim, context_size, hidden_layer_size):
-        super(NGramLanguageModel, self).__init__()
+        super().__init__()
         self.embeddings = nn.Embedding(vocab_size, embedding_dim)
         self.linear1 = nn.Linear(context_size * embedding_dim, hidden_layer_size)
         self.linear2 = nn.Linear(hidden_layer_size, vocab_size)
@@ -20,5 +21,3 @@ class NGramLanguageModel(nn.Module):
         out = self.linear2(out)
         log_probs = F.log_softmax(out, dim=1)
         return log_probs
-
-

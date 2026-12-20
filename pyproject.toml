@@ -12,3 +12,6 @@ dependencies = [
 dev = [
     "pre-commit>=4.7.0",
 ]
+
+[tool.ruff]
+exclude = ["ngram_modelling/src/corpus.py"]

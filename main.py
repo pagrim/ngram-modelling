@@ -1,12 +1,16 @@
-from ngram_modelling.src.corpus import CORPUS, VOCAB, INDEX, REVERSE_INDEX
+import torch
+from torch import nn, optim
+
+from ngram_modelling.src.constants import (
+    CONTEXT_SIZE,
+    EMBEDDING_DIM,
+    HIDDEN_LAYER_SIZE,
+    LEARNING_RATE,
+)
+from ngram_modelling.src.corpus import CORPUS, INDEX, REVERSE_INDEX, VOCAB
+from ngram_modelling.src.model import NGramLanguageModel
 from ngram_modelling.src.ngrams import build_ngrams
 from ngram_modelling.src.train import train
-from ngram_modelling.src.model import NGramLanguageModel
-from ngram_modelling.src.constants import CONTEXT_SIZE, EMBEDDING_DIM, HIDDEN_LAYER_SIZE, LEARNING_RATE
-
-from torch import nn
-from torch import optim
-import torch
 
 # Construct ngrams from corpus
 ngrams = build_ngrams(CONTEXT_SIZE, CORPUS)
@@ -35,4 +39,6 @@ for test_index in range(2):
     log_probs = model(test_tensor)
     print(f"Test tensor {test_tensor}")
     prediction = torch.argmax(log_probs, dim=1).item()
-    print(f"Predicted subsequent word {REVERSE_INDEX[prediction]} at index {prediction}")
+    print(
+        f"Predicted subsequent word {REVERSE_INDEX[prediction]} at index {prediction}"
+    )
