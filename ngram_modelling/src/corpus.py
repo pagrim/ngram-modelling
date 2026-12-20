@@ -14,5 +14,6 @@ Proving his beauty by succession thine!
 This were to be new made when thou art old,
 And see thy blood warm when thou feel'st it cold.""".split()
 
-VOCAB = set(CORPUS)
+VOCAB = sorted(set(CORPUS))
 INDEX = {word: i for i, word in enumerate(VOCAB)}
+REVERSE_INDEX = {i: word for word, i in INDEX.items()}
