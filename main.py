@@ -2,7 +2,7 @@ from ngram_modelling.src.corpus import CORPUS, VOCAB, INDEX, REVERSE_INDEX
 from ngram_modelling.src.ngrams import build_ngrams
 from ngram_modelling.src.train import train
 from ngram_modelling.src.model import NGramLanguageModel
-from ngram_modelling.src.constants import CONTEXT_SIZE, EMBEDDING_DIM, HIDDEN_LAYER_SIZE
+from ngram_modelling.src.constants import CONTEXT_SIZE, EMBEDDING_DIM, HIDDEN_LAYER_SIZE, LEARNING_RATE
 
 from torch import nn
 from torch import optim
@@ -19,7 +19,7 @@ model = NGramLanguageModel(len(VOCAB), EMBEDDING_DIM, CONTEXT_SIZE, HIDDEN_LAYER
 # Use negative log likelihood loss function
 loss_function = nn.NLLLoss()
 # Optimise with stochastic gradient descent
-optimizer = optim.SGD(model.parameters(), lr=0.001)
+optimizer = optim.SGD(model.parameters(), lr=LEARNING_RATE)
 
 losses = train(model, loss_function, optimizer, INDEX, ngrams)
 print(f"We see decreasing losses: {losses}")
