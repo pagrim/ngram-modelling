@@ -6,7 +6,7 @@ def build_ngrams(n, corpus):
     """
     return [
         (
-            [corpus[i - n:i]],
+            corpus[i - n:i],
             corpus[i]
         )
         for i in range(n, len(corpus))
